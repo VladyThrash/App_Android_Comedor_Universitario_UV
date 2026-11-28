@@ -6,63 +6,61 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
+    <!-- Fila resumida de pedido activo en el panel de administración -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="16dp"
-        android:paddingVertical="10dp">
+        android:paddingVertical="12dp">
 
+        <!-- Columna izquierda: Folio y descripción corta de comensal/platillos -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/tvDashPedidoFolio"
+                android:id="@+id/tvAdminItemPedidoFolio"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
-                android:textColor="@color/uv_gris_900"
+                android:textColor="@color/uv_azul"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                tools:text="UV-2026-0049" />
+                tools:text="UV-2026-0104" />
 
             <TextView
-                android:id="@+id/tvDashPedidoTipo"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvAdminItemPedidoDetalle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textColor="@color/uv_gris_500"
                 android:textSize="12sp"
-                tools:text="Inmediato" />
+                tools:text="Vladimir Yepez · 2 platillos · 13:15" />
         </LinearLayout>
 
+        <!-- Columna derecha: Badge cromático de estado operativo -->
         <TextView
-            android:id="@+id/tvDashPedidoEstado"
+            android:id="@+id/tvAdminItemPedidoEstado"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="10dp"
             android:background="@drawable/bg_pill_shape"
             android:backgroundTint="@color/uv_amarillo_light"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="2dp"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
             android:textColor="@color/uv_amarillo_texto"
             android:textSize="10sp"
             android:textStyle="bold"
             tools:text="PENDIENTE" />
-
-        <TextView
-            android:id="@+id/tvDashPedidoTotal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-black"
-            android:textColor="@color/uv_azul"
-            android:textSize="14sp"
-            tools:text="$48.00" />
     </LinearLayout>
 
+    <!-- Separador inferior entre filas -->
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"

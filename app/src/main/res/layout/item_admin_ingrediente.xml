@@ -3,6 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardAdminIngrediente"
     style="@style/UvCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -14,98 +15,115 @@
         android:orientation="vertical"
         android:padding="14dp">
 
+        <!-- Cabecera: Nombre del insumo e insignia de nivel de existencia -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvAdminIngNombre"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvIngItemNombre"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:textColor="@color/uv_gris_900"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    tools:text="Tomate Saladette" />
-
-                <TextView
-                    android:id="@+id/tvIngItemDesc"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/uv_gris_500"
-                    android:textSize="12sp"
-                    android:visibility="gone"
-                    tools:text="Caja de 20 kg primera calidad"
-                    tools:visibility="visible" />
-            </LinearLayout>
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:textColor="@color/uv_gris_900"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="Pechuga de pollo deshebrada" />
 
             <TextView
-                android:id="@+id/tvIngItemEstadoBadge"
+                android:id="@+id/tvAdminIngEstadoBadge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_pill_shape"
                 android:backgroundTint="@color/uv_verde_light"
-                android:paddingHorizontal="8dp"
+                android:paddingHorizontal="9dp"
                 android:paddingVertical="2dp"
-                android:text="OK"
                 android:textColor="@color/uv_verde_dark"
                 android:textSize="10sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:text="ÓPTIMO" />
         </LinearLayout>
 
+        <!-- Existencia actual frente al umbral mínimo de reposición -->
+        <TextView
+            android:id="@+id/tvAdminIngStockInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/uv_gris_700"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:text="Existencia: 18.500 kg · Mínimo alerta: 5.000 kg" />
+
+        <!-- Costo unitario de referencia -->
+        <TextView
+            android:id="@+id/tvAdminIngCostoUnitario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/uv_gris_500"
+            android:textSize="12sp"
+            tools:text="Costo unitario promedio: $115.00 / kg" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="10dp"
+            android:background="@color/color_borde" />
+
+        <!-- Botones operativos de movimiento rápido y ajuste de umbral -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center_vertical"
+            android:gravity="end"
             android:orientation="horizontal">
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvIngItemStock"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-black"
-                    android:textColor="@color/uv_verde"
-                    android:textSize="14sp"
-                    tools:text="Stock: 14.5 kg (mín: 5.0)" />
-
-                <TextView
-                    android:id="@+id/tvIngItemMeta"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/uv_gris_500"
-                    android:textSize="12sp"
-                    tools:text="$24.50 / kg · Verduras" />
-            </LinearLayout>
-
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnIngItemMovimiento"
+                android:id="@+id/btnAdminIngEditar"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:text="Movimiento"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:text="Mínimo"
                 android:textAllCaps="false"
-                android:textColor="@color/uv_azul"
+                android:textColor="@color/uv_gris_700"
                 android:textSize="12sp"
-                app:backgroundTint="@color/uv_azul_light"
+                app:backgroundTint="@color/uv_gris_200"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdminIngMerma"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:text="- Salida"
+                android:textAllCaps="false"
+                android:textColor="@color/uv_rojo"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/uv_rojo_light"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdminIngEntrada"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="+ Entrada"
+                android:textAllCaps="false"
+                android:textColor="@color/uv_verde_dark"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/uv_verde_light"
                 app:cornerRadius="8dp" />
         </LinearLayout>
+
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

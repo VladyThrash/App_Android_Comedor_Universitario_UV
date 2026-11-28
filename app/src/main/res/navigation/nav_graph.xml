@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_menu">
+
+    <!-- ==================== MÓDULO PÚBLICO / AUTENTICACIÓN ==================== -->
+
+    <fragment
+        android:id="@+id/nav_login"
+        android:name="mx.uv.comedor.ui.auth.LoginFragment"
+        android:label="Iniciar sesión"
+        tools:layout="@layout/activity_login">
+        <action
+            android:id="@+id/action_login_to_registro"
+            app:destination="@id/nav_registro" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_registro"
+        android:name="mx.uv.comedor.ui.auth.RegistroFragment"
+        android:label="Crear cuenta"
+        tools:layout="@layout/activity_registro">
+        <action
+            android:id="@+id/action_registro_to_login"
+            app:destination="@id/nav_login"
+            app:popUpTo="@id/nav_login"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- ==================== MÓDULO COMENSAL Y BECADO ==================== -->
+
+    <fragment
+        android:id="@+id/nav_menu"
+        android:name="mx.uv.comedor.ui.comensal.MenuFragment"
+        android:label="Menú del Comedor"
+        tools:layout="@layout/fragment_menu" />
+
+    <fragment
+        android:id="@+id/nav_pedido_historial"
+        android:name="mx.uv.comedor.ui.comensal.PedidoHistorialFragment"
+        android:label="Mis Pedidos"
+        tools:layout="@layout/fragment_pedido_historial" />
+
+    <fragment
+        android:id="@+id/nav_becado_panel"
+        android:name="mx.uv.comedor.ui.comensal.BecadoPanelFragment"
+        android:label="Mi Beca Alimenticia"
+        tools:layout="@layout/fragment_calendario_beca" />
+
+    <fragment
+        android:id="@+id/nav_perfil"
+        android:name="mx.uv.comedor.ui.comensal.PerfilFragment"
+        android:label="Mi Perfil y Tarjetas"
+        tools:layout="@layout/fragment_perfil" />
+
+    <!-- ==================== MÓDULO EMPLEADO (COCINA Y POS) ==================== -->
+
+    <fragment
+        android:id="@+id/nav_empleado_dashboard"
+        android:name="mx.uv.comedor.ui.empleado.EmpleadoDashboardFragment"
+        android:label="Panel de Cocina"
+        tools:layout="@layout/fragment_empleado_dashboard" />
+
+    <fragment
+        android:id="@+id/nav_empleado_disponibilidad"
+        android:name="mx.uv.comedor.ui.empleado.EmpleadoDisponibilidadFragment"
+        android:label="Disponibilidad A la Carta"
+        tools:layout="@layout/fragment_empleado_disponibilidad" />
+
+    <fragment
+        android:id="@+id/nav_empleado_pos"
+        android:name="mx.uv.comedor.ui.empleado.EmpleadoPosFragment"
+        android:label="Punto de Venta (POS)"
+        tools:layout="@layout/fragment_empleado_pos">
+        <action
+            android:id="@+id/action_pos_to_ticket"
+            app:destination="@id/nav_pos_ticket" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_pos_ticket"
+        android:name="mx.uv.comedor.ui.empleado.PosTicketFragment"
+        android:label="Comprobante de Venta"
+        tools:layout="@layout/fragment_pos_ticket" />
+
+    <!-- ==================== MÓDULO ADMINISTRADOR ==================== -->
+
+    <fragment
+        android:id="@+id/nav_admin_dashboard"
+        android:name="mx.uv.comedor.ui.admin.AdminDashboardFragment"
+        android:label="Panel de Administración"
+        tools:layout="@layout/fragment_admin_dashboard" />
+
+    <fragment
+        android:id="@+id/nav_admin_menu"
+        android:name="mx.uv.comedor.ui.admin.AdminMenuFragment"
+        android:label="Gestión de Menú"
+        tools:layout="@layout/fragment_admin_menu">
+        <action
+            android:id="@+id/action_adminMenu_to_platilloForm"
+            app:destination="@id/nav_admin_platillo_form" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_admin_platillo_form"
+        android:name="mx.uv.comedor.ui.admin.AdminPlatilloFormFragment"
+        android:label="Formulario de Platillo"
+        tools:layout="@layout/fragment_admin_platillo_form" />
+
+    <fragment
+        android:id="@+id/nav_admin_menu_semanal"
+        android:name="mx.uv.comedor.ui.admin.AdminMenuSemanalFragment"
+        android:label="Menú Semanal"
+        tools:layout="@layout/fragment_admin_menu_semanal" />
+
+    <fragment
+        android:id="@+id/nav_admin_recetas_lista"
+        android:name="mx.uv.comedor.ui.admin.AdminRecetasListaFragment"
+        android:label="Recetas"
+        tools:layout="@layout/fragment_admin_recetas_lista">
+        <action
+            android:id="@+id/action_adminRecetas_to_editar"
+            app:destination="@id/nav_admin_receta_editar" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_admin_receta_editar"
+        android:name="mx.uv.comedor.ui.admin.AdminRecetaEditarFragment"
+        android:label="Editar Receta"
+        tools:layout="@layout/fragment_admin_receta_editar" />
+
+    <fragment
+        android:id="@+id/nav_admin_inventario"
+        android:name="mx.uv.comedor.ui.admin.AdminInventarioFragment"
+        android:label="Inventario"
+        tools:layout="@layout/fragment_admin_inventario">
+        <action
+            android:id="@+id/action_adminInventario_to_movimientos"
+            app:destination="@id/nav_admin_movimientos" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_admin_movimientos"
+        android:name="mx.uv.comedor.ui.admin.AdminMovimientosFragment"
+        android:label="Historial de Movimientos"
+        tools:layout="@layout/fragment_admin_inventario_movimientos" />
+
+    <fragment
+        android:id="@+id/nav_admin_usuarios"
+        android:name="mx.uv.comedor.ui.admin.AdminUsuariosFragment"
+        android:label="Usuarios"
+        tools:layout="@layout/fragment_admin_usuarios" />
+
+    <fragment
+        android:id="@+id/nav_admin_becados"
+        android:name="mx.uv.comedor.ui.admin.AdminBecadosFragment"
+        android:label="Becados Autorizados"
+        tools:layout="@layout/fragment_admin_becados" />
+
+    <fragment
+        android:id="@+id/nav_admin_calificaciones"
+        android:name="mx.uv.comedor.ui.admin.AdminCalificacionesFragment"
+        android:label="Calificaciones"
+        tools:layout="@layout/fragment_admin_calificaciones" />
+
+</navigation>

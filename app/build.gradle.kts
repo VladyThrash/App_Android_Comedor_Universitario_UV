@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.comedor_universitario_uv"
+    namespace = "mx.uv.comedor"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.comedor_universitario_uv"
+        applicationId = "mx.uv.comedor"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
