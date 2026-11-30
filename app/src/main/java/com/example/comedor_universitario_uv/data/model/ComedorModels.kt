@@ -1,4 +1,4 @@
-package com.example.comedor_universitario_uv.data
+package com.example.comedor_universitario_uv.data.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
