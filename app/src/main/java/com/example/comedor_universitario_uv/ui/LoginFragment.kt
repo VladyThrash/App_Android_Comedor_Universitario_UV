@@ -5,18 +5,21 @@ import android.util.Patterns
 import android.view.View
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.navOptions
 import com.example.comedor_universitario_uv.R
+import com.example.comedor_universitario_uv.data.repository.AuthRepository
 import com.example.comedor_universitario_uv.databinding.FragmentLoginBinding
+import kotlinx.coroutines.launch
 
-/** Inicio de sesión con validación de campos vacíos, formato de correo y credenciales incorrectas. */
 class LoginFragment : Fragment(R.layout.fragment_login) {
+
+    private val authRepository = AuthRepository()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = FragmentLoginBinding.bind(view)
 
-        // Limpia los errores en cuanto el usuario vuelve a escribir
         binding.etCorreo.doOnTextChanged { _, _, _, _ ->
             binding.tilCorreo.error = null
             binding.tvError.visibility = View.GONE
@@ -32,15 +35,22 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
 
             if (!datosValidos(binding, correo, contrasena)) return@setOnClickListener
 
-            if (credencialesCorrectas(correo, contrasena)) {
-                findNavController().navigate(
-                    R.id.menuFragment,
-                    null,
-                    navOptions { popUpTo(R.id.loginFragment) { inclusive = true } }
-                )
-            } else {
-                binding.tvError.setText(R.string.login_error_credenciales)
-                binding.tvError.visibility = View.VISIBLE
+            binding.btnIniciarSesion.isEnabled = false
+            viewLifecycleOwner.lifecycleScope.launch {
+                val resultado = authRepository.iniciarSesion(correo, contrasena)
+                binding.btnIniciarSesion.isEnabled = true
+
+                resultado.onSuccess { usuario ->
+                    val destino = if (usuario.esPersonalComedor) R.id.empleadoFragment else R.id.menuFragment
+                    findNavController().navigate(
+                        destino,
+                        null,
+                        navOptions { popUpTo(R.id.loginFragment) { inclusive = true } }
+                    )
+                }.onFailure {
+                    binding.tvError.setText(R.string.login_error_credenciales)
+                    binding.tvError.visibility = View.VISIBLE
+                }
             }
         }
 
@@ -49,10 +59,8 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         }
     }
 
-    /** Valida campos vacíos y formato del correo; muestra el error en el campo correspondiente. */
     private fun datosValidos(binding: FragmentLoginBinding, correo: String, contrasena: String): Boolean {
         var valido = true
-
         if (correo.isEmpty()) {
             binding.tilCorreo.error = getString(R.string.login_error_correo_vacio)
             valido = false
@@ -60,22 +68,10 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
             binding.tilCorreo.error = getString(R.string.login_error_correo_invalido)
             valido = false
         }
-
         if (contrasena.isEmpty()) {
             binding.tilContrasena.error = getString(R.string.login_error_contrasena_vacia)
             valido = false
         }
-
         return valido
-    }
-
-    // TEMPORAL: validación local de demostración. Reemplazar por Firebase Authentication
-    // (signInWithEmailAndPassword) y eliminar estas constantes.
-    private fun credencialesCorrectas(correo: String, contrasena: String): Boolean =
-        correo == DEMO_CORREO && contrasena == DEMO_CONTRASENA
-
-    private companion object {
-        const val DEMO_CORREO = "demo@uv.mx"
-        const val DEMO_CONTRASENA = "123456"
     }
 }

@@ -6,14 +6,15 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
+import com.example.comedor_universitario_uv.data.SessionManager
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import kotlinx.coroutines.launch
 
-/**
- * Actividad única de la app: aloja el NavHost y la barra de navegación inferior.
- * La barra solo se muestra en los destinos principales.
- */
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,9 +33,15 @@ class MainActivity : AppCompatActivity() {
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
         bottomNav.setupWithNavController(navController)
 
-        // TEMPORAL: muestra la pestaña del personal para poder probarla.
-        // Debe mostrarse solo si el rol del usuario es EMPLEADO o ADMIN.
-        bottomNav.menu.findItem(R.id.empleadoFragment).isVisible = true
+        // Muestra la pestaña de cocina únicamente si el rol es EMPLEADO o ADMIN
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                SessionManager.usuarioActual.collect { usuario ->
+                    bottomNav.menu.findItem(R.id.empleadoFragment)?.isVisible =
+                        usuario?.esPersonalComedor == true
+                }
+            }
+        }
 
         val destinosConBarra = setOf(
             R.id.menuFragment,

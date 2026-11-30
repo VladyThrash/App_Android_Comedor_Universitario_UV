@@ -2,21 +2,84 @@ package com.example.comedor_universitario_uv.ui
 
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.comedor_universitario_uv.R
+import com.example.comedor_universitario_uv.data.CartManager
+import com.example.comedor_universitario_uv.data.model.PlatilloItem
+import com.example.comedor_universitario_uv.data.repository.MenuRepository
 import com.example.comedor_universitario_uv.databinding.FragmentMenuBinding
+import com.example.comedor_universitario_uv.ui.adapter.PlatilloAdapter
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
-/** Menú del día y carta. La lista de platillos (rvPlatillos) se llena con los datos de la base. */
 class MenuFragment : Fragment(R.layout.fragment_menu) {
+
+    private val menuRepository = MenuRepository()
+    private var platillosDia: List<PlatilloItem> = emptyList()
+    private var platillosCarta: List<PlatilloItem> = emptyList()
+    private lateinit var adapter: PlatilloAdapter
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = FragmentMenuBinding.bind(view)
 
-        // TEMPORAL: permite probar la navegación al detalle mientras no hay datos.
-        // Se reemplaza por el clic de cada elemento del RecyclerView.
-        binding.tvTituloMenu.setOnClickListener {
-            findNavController().navigate(R.id.detallePlatilloFragment)
+        val formatoFecha = SimpleDateFormat("EEEE d 'de' MMMM", Locale("es", "MX"))
+        binding.tvFecha.text = formatoFecha.format(Date()).replaceFirstChar { it.uppercase() }
+
+        adapter = PlatilloAdapter(
+            onPlatilloClick = { platillo ->
+                val json = Json.encodeToString(platillo)
+                findNavController().navigate(R.id.detallePlatilloFragment, bundleOf("platillo_json" to json))
+            },
+            onAgregarClick = { platillo ->
+                CartManager.agregar(platillo, 1)
+                Toast.makeText(requireContext(), "${platillo.nombrePlatillo} agregado al carrito", Toast.LENGTH_SHORT).show()
+            }
+        )
+
+        binding.rvPlatillos.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvPlatillos.adapter = adapter
+
+        binding.chipGroupCategorias.setOnCheckedStateChangeListener { _, checkedIds ->
+            aplicarFiltro(binding, checkedIds.firstOrNull() ?: R.id.chipTodo)
         }
+
+        cargarMenu(binding)
+    }
+
+    private fun cargarMenu(binding: FragmentMenuBinding) {
+        binding.pbMenu.visibility = View.VISIBLE
+        binding.tvVacio.visibility = View.GONE
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            val diaDeferred = async { menuRepository.obtenerMenuDelDia() }
+            val cartaDeferred = async { menuRepository.obtenerMenuCarta() }
+
+            platillosDia = diaDeferred.await().getOrDefault(emptyList())
+            platillosCarta = cartaDeferred.await().getOrDefault(emptyList())
+
+            binding.pbMenu.visibility = View.GONE
+            aplicarFiltro(binding, binding.chipGroupCategorias.checkedChipId)
+        }
+    }
+
+    private fun aplicarFiltro(binding: FragmentMenuBinding, chipId: Int) {
+        val filtrados = when (chipId) {
+            R.id.chipDesayuno -> platillosDia.filter { it.turnoMenu == "DESAYUNO" }
+            R.id.chipComida -> platillosDia.filter { it.turnoMenu == "COMIDA" }
+            R.id.chipCarta -> platillosCarta
+            else -> platillosDia + platillosCarta
+        }
+        adapter.submitList(filtrados)
+        binding.tvVacio.visibility = if (filtrados.isEmpty()) View.VISIBLE else View.GONE
     }
 }
