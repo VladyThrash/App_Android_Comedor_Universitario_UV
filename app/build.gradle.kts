@@ -24,7 +24,7 @@ android {
 
         // Valores de API REST SUPABASE
         buildConfigField("String", "SUPABASE_URL", "\"https://temuojctbicuwqkguoan.supabase.co\"")
-        buildConfigField("String", "SUPABASE_ANON_KEY", "\"sb_publishable_DRkiQ_ymad7YOaWVR1NQgw_ih2kw_ih2kpM9N\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRlbXVvamN0YmljdXdxa2d1b2FuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzgxMDAsImV4cCI6MjExMTU1NDEwMH0.DnWk6VVWmEy9tzKKB71SrWMI7TGBxyqNxgdfpIWl48Y\"")
     }
 
     buildTypes {
