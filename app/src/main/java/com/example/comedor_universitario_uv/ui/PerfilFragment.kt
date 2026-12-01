@@ -12,6 +12,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.navOptions
 import com.example.comedor_universitario_uv.R
 import com.example.comedor_universitario_uv.data.SessionManager
+import com.example.comedor_universitario_uv.data.model.UsuarioCompleto
 import com.example.comedor_universitario_uv.data.SupabaseClientProvider
 import com.example.comedor_universitario_uv.data.repository.AuthRepository
 import com.example.comedor_universitario_uv.databinding.FragmentPerfilBinding

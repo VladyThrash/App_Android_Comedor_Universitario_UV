@@ -71,7 +71,7 @@ data class PlatilloItem(
     val precio: Double,
     @SerialName("precio_subsidiado") val precioSubsidiado: Double? = null,
     val imagen: String? = null,
-    val tipo: String, // MENU o CARTA
+    val tipo: String = "MENU", // MENU o CARTA
     @SerialName("categoria_platillo") val categoriaPlatillo: String = "OTRO",
     @SerialName("tiempo_prep") val tiempoPrep: Int = 15,
     @SerialName("promedio_calif") val promedioCalif: Double = 0.0,

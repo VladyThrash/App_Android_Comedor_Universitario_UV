@@ -3,11 +3,7 @@ package com.example.comedor_universitario_uv.data.repository
 import com.example.comedor_universitario_uv.data.CartManager
 import com.example.comedor_universitario_uv.data.SessionManager
 import com.example.comedor_universitario_uv.data.SupabaseClientProvider
-import com.example.comedor_universitario_uv.data.model.CambioEstadoResponse
-import com.example.comedor_universitario_uv.data.model.CrearPedidoResponse
-import com.example.comedor_universitario_uv.data.model.ItemCarrito
-import com.example.comedor_universitario_uv.data.model.PedidoActivo
-import com.example.comedor_universitario_uv.data.model.PedidoHistorial
+import com.example.comedor_universitario_uv.data.model.*
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Order
 import io.github.jan.supabase.postgrest.rpc

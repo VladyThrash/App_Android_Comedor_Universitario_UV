@@ -10,8 +10,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.comedor_universitario_uv.R
 import com.example.comedor_universitario_uv.data.CartManager
-import com.example.comedor_universitario_uv.data.model.PedidoHistorial
-import com.example.comedor_universitario_uv.data.model.PlatilloItem
+import com.example.comedor_universitario_uv.data.model.*
 import com.example.comedor_universitario_uv.data.repository.PedidoRepository
 import com.example.comedor_universitario_uv.databinding.FragmentPedidosBinding
 import com.example.comedor_universitario_uv.ui.adapter.PedidoAdapter

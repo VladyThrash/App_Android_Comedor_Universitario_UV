@@ -9,6 +9,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.navOptions
 import com.example.comedor_universitario_uv.R
+import com.example.comedor_universitario_uv.data.model.UsuarioCompleto
 import com.example.comedor_universitario_uv.data.repository.AuthRepository
 import com.example.comedor_universitario_uv.databinding.FragmentRegistroBinding
 import kotlinx.coroutines.launch

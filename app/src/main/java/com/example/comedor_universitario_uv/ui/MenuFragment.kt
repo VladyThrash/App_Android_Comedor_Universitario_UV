@@ -61,13 +61,20 @@ class MenuFragment : Fragment(R.layout.fragment_menu) {
         binding.tvVacio.visibility = View.GONE
 
         viewLifecycleOwner.lifecycleScope.launch {
-            val diaDeferred = async { menuRepository.obtenerMenuDelDia() }
-            val cartaDeferred = async { menuRepository.obtenerMenuCarta() }
-
-            platillosDia = diaDeferred.await().getOrDefault(emptyList())
-            platillosCarta = cartaDeferred.await().getOrDefault(emptyList())
+            val resDia = async { menuRepository.obtenerMenuDelDia() }.await()
+            val resCarta = async { menuRepository.obtenerMenuCarta() }.await()
 
             binding.pbMenu.visibility = View.GONE
+
+            val error = resDia.exceptionOrNull() ?: resCarta.exceptionOrNull()
+            if (error != null) {
+                binding.tvVacio.text = "Error al cargar menú: ${error.message}"
+                binding.tvVacio.visibility = View.VISIBLE
+                return@launch
+            }
+
+            platillosDia = resDia.getOrDefault(emptyList())
+            platillosCarta = resCarta.getOrDefault(emptyList())
             aplicarFiltro(binding, binding.chipGroupCategorias.checkedChipId)
         }
     }

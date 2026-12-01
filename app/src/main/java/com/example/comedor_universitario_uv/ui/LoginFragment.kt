@@ -47,8 +47,15 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
                         null,
                         navOptions { popUpTo(R.id.loginFragment) { inclusive = true } }
                     )
-                }.onFailure {
-                    binding.tvError.setText(R.string.login_error_credenciales)
+                }.onFailure { e ->
+                    val msg = e.message.orEmpty()
+                    binding.tvError.text = when {
+                        msg.contains("Invalid login credentials", ignoreCase = true) ->
+                            getString(R.string.login_error_credenciales)
+                        msg.contains("Email not confirmed", ignoreCase = true) ->
+                            "Correo sin confirmar en Supabase Auth"
+                        else -> msg.ifBlank { getString(R.string.login_error_credenciales) }
+                    }
                     binding.tvError.visibility = View.VISIBLE
                 }
             }

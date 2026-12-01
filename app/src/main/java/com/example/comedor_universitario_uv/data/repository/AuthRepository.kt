@@ -14,11 +14,29 @@ class AuthRepository {
     private val supabase = SupabaseClientProvider.client
 
     suspend fun iniciarSesion(correo: String, contrasena: String): Result<UsuarioCompleto> = runCatching {
+        val emailLimpio = correo.trim().lowercase()
         supabase.auth.signInWith(Email) {
-            email = correo.trim()
+            email = emailLimpio
             password = contrasena
         }
-        cargarPerfilActivo() ?: throw IllegalStateException("No se encontró el perfil del usuario")
+        cargarPerfilActivo() ?: completarPerfilFaltante(emailLimpio)
+    }
+
+    private suspend fun completarPerfilFaltante(emailLimpio: String): UsuarioCompleto {
+        val nombreDefault = emailLimpio.substringBefore("@").ifEmpty { "Usuario" }
+        val (rolInferido, matriculaInferida) = inferirRolYMatricula(emailLimpio)
+        val perfil = supabase.postgrest.rpc(
+            function = "registrar_usuario_uv",
+            parameters = buildJsonObject {
+                put("p_nombre", nombreDefault)
+                put("p_apellidos", "UV")
+                put("p_email", emailLimpio)
+                put("p_rol", rolInferido)
+                if (matriculaInferida != null) put("p_matricula", matriculaInferida)
+            }
+        ).decodeAs<UsuarioCompleto>()
+        SessionManager.setUsuario(perfil)
+        return perfil
     }
 
     /**
