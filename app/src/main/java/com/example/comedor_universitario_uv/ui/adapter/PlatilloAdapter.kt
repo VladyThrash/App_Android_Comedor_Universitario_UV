@@ -3,6 +3,7 @@ package com.example.comedor_universitario_uv.ui.adapter
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.example.comedor_universitario_uv.data.SessionManager
 import com.example.comedor_universitario_uv.data.model.PlatilloItem
 import com.example.comedor_universitario_uv.databinding.ItemPlatilloBinding
@@ -35,6 +36,11 @@ class PlatilloAdapter(
         fun bind(item: PlatilloItem) {
             binding.tvNombre.text = item.nombrePlatillo
             binding.tvDescripcion.text = item.descripcion ?: "Platillo disponible en comedor"
+
+            val urlImagen = item.imagen?.trim()?.takeIf { it.isNotEmpty() }
+            binding.ivPlatillo.load(urlImagen) {
+                crossfade(true)
+            }
 
             val tieneBeca = SessionManager.usuarioActual.value?.tieneBecaActiva == true
             val precioMostrar = if (tieneBeca && item.tipo == "MENU" && item.precioSubsidiado != null) {

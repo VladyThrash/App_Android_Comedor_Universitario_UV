@@ -66,4 +66,7 @@ dependencies {
     // Generación y escaneo de QR (ZXing)
     implementation("com.google.zxing:core:3.5.3")
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+
+    // Carga de imágenes desde URL (Supabase Storage)
+    implementation("io.coil-kt:coil:2.7.0")
 }
